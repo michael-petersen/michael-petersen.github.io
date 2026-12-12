@@ -1,0 +1,31 @@
+body { font: 14px Helvetica, Arial, sans-serif; color: #222; margin: 50px auto; padding: 20px 5%; }
+h1 { font-size: 25px; font-weight: 500; margin: 0 0 12px; }
+h2 { font-size: 17px; font-weight: 500; margin: 0 0 16px; }
+p, small { color: #666; line-height: 1.5; }
+small { margin-left: 8px; font-size: 13px; }
+#presets, article, .tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+label { display: block; margin: 25px 0 35px; color: #555; }
+input, button { font: inherit; border: 1px solid #ccc; border-radius: 4px; padding: 11px; background: white; color: #444; }
+input { display: block; width: 100%; box-sizing: border-box; margin-top: 9px; }
+button { cursor: pointer; font-size: 13px; padding: 11px 18px; }
+button:hover { background: #222; color: white; border-color: #222; }
+section { padding: 20px; border-radius: 5px; margin-bottom: 15px; }
+#primary { background: #f3f3f3; }
+section.over { outline: 2px dashed #555; }
+article { padding: 12px 15px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: grab; }
+article + article { margin-top: 8px; }
+article::before { content: '⠿'; color: #888; font-size: 18px; }
+strong { flex: 1 1 25%; font-weight: 500; font-size: 15px; overflow-wrap: anywhere; }
+.tags { flex: 2 1 28%; gap: 6px; min-width: 0; }
+.tags span { background: var(--tag-color); padding: 5px 9px; border-radius: 4px; font-size: 12px; color: var(--ink); overflow-wrap: anywhere; }
+.note { flex: 1 1 18%; font: italic 12px/1.4 Helvetica, Arial, sans-serif; color: #666; overflow-wrap: anywhere; }
+.note:empty { display: none; }
+article button { padding: 8px 12px; margin-left: auto; }
+.empty { text-align: center; border: 1px dashed #bbb; padding: 22px; border-radius: 4px; margin: 0; }
+@media(max-width: 600px) {
+    body { margin: 10px auto; }
+    section { padding: 12px; }
+    .tags { order: 1; flex-basis: 100%; }
+    .note { order: 2; flex-basis: 100%; }
+    .tags:empty { display: none; }
+}

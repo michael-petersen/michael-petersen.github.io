@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookieplate</title>
+<link rel="stylesheet" href="cookieplate.css">
+</head>
+<body>
+<h1>Cookie Plate</h1>
+<p>Drag cookies onto the plate or use the move buttons. Drag them back to return them to the collection.</p>
+<div id="presets" role="group" aria-label="Cookie presets">See the plate for</div>
+<label>Search by flavor or geometry
+    <input type="search" placeholder="Type a tag to filter both sections" list="tag-list">
+</label>
+<datalist id="tag-list"></datalist>
+<p role="status"></p>
+<section id="primary" aria-label="Current Cookie Plate"></section>
+<section id="collection" aria-label="Collection"></section>
+<template>
+    <article draggable="true">
+        <strong></strong>
+        <div class="tags"></div>
+        <span class="note"></span>
+        <button></button>
+    </article>
+</template>
+<script src="cookielist.js"></script>
+<script src="cookieplate.js"></script>
+</body>
+</html>

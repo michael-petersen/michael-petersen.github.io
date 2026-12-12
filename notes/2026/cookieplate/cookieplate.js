@@ -1,0 +1,179 @@
+const key = 'notes.2026.collection.v1';
+const sections = document.querySelectorAll('section');
+const statusLine = document.querySelector('[role=status]');
+const items = Object.entries(cookieplateItems).map(([title, values]) => ({
+    title,
+    tags: values.slice(0, -1),
+    note: values.at(-1)
+}));
+const catalogSize = items.length;
+let dragged = null;
+
+function storageWarning() {
+    statusLine.textContent = 'Browser storage is unavailable. Changes will last only until you reload.';
+}
+
+try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    // The original array started with five built-in examples, followed by user additions.
+    const state = Array.isArray(saved) ? {
+        primary: saved.slice(0, 5).filter(item => item.primary).map(item => item.title),
+        additions: saved.slice(5)
+    } : saved;
+    if (state) {
+        for (const item of items) item.primary = state.primary.includes(item.title);
+        items.push(...state.additions);
+    }
+} catch {
+    storageWarning();
+}
+
+const search = document.querySelector('input[type="search"]');
+const suggestions = document.querySelector('#tag-list');
+const greens = [
+    '#edf9ef', '#d9f3df', '#bfebcc', '#a2dfb6', '#81d19e', '#60bf86',
+    '#42ac70', '#218451', '#167344', '#106239', '#0a502f', '#053e25'
+];
+const reds = [
+    '#fff0ef', '#ffdfdd', '#ffceca', '#ffbcb7', '#ffa6a0', '#ff9089',
+    '#f57a73', '#c33c37', '#ac2b29', '#942020', '#791818', '#601010'
+];
+
+function tagColors(values, palette, darkInk) {
+    const tags = [...new Set(values)].sort();
+    const intervals = Math.max(1, Math.min(tags.length, palette.length) - 1);
+    return new Map(tags.map((tag, index) => {
+        const step = Math.round((index % palette.length) * (palette.length - 1) / intervals);
+        return [tag, { background: palette[step], ink: step < 7 ? darkInk : '#fff' }];
+    }));
+}
+
+// The final tag is geometry. All preceding tags are flavors.
+const flavors = tagColors(items.flatMap(item => item.tags.slice(0, -1)), greens, '#10291b');
+const geometries = tagColors(items.flatMap(item => item.tags.slice(-1)), reds, '#361010');
+for (const tag of new Set([...flavors.keys(), ...geometries.keys()])) {
+    suggestions.append(new Option(tag, tag));
+}
+
+function saveAndRender() {
+    try {
+        localStorage.setItem(key, JSON.stringify({
+            primary: items.slice(0, catalogSize).filter(item => item.primary).map(item => item.title),
+            additions: items.slice(catalogSize)
+        }));
+    } catch {
+        storageWarning();
+    }
+    render();
+}
+
+const presets = document.querySelector('#presets');
+for (const [name, titles] of Object.entries(cookieplatePresets)) {
+    const button = document.createElement('button');
+    button.textContent = name;
+    button.title = titles.join(', ');
+    button.onclick = () => {
+        for (const [index, item] of items.entries()) {
+            item.primary = index < catalogSize && titles.includes(item.title);
+        }
+        search.value = '';
+        saveAndRender();
+    };
+    presets.append(button);
+}
+
+function move(item, primary) {
+    if (!!item.primary === primary) return;
+    item.primary = primary;
+    saveAndRender();
+    document.getElementById('move-' + items.indexOf(item)).focus();
+}
+
+function clearDrag() {
+    dragged = null;
+    sections.forEach(section => section.classList.remove('over'));
+}
+
+for (const section of sections) {
+    section.ondragover = event => {
+        if (!dragged) return;
+        event.preventDefault();
+        section.classList.add('over');
+    };
+    section.ondragleave = event => {
+        if (!section.contains(event.relatedTarget)) section.classList.remove('over');
+    };
+    section.ondrop = event => {
+        if (!dragged) return;
+        event.preventDefault();
+        move(dragged, section.id === 'primary');
+        clearDrag();
+    };
+}
+
+function plateScore(plate) {
+    const uniqueFlavors = new Set(plate.flatMap(item => item.tags.slice(0, -1)));
+    const uniqueGeometries = new Set(plate.flatMap(item => item.tags.slice(-1)));
+    const base = uniqueFlavors.size + 2 * uniqueGeometries.size;
+    return base;
+}
+
+function render() {
+    const query = search.value.trim().toLowerCase();
+    for (const section of sections) {
+        const primary = section.id === 'primary';
+        const group = items.filter(item => !!item.primary === primary);
+        const rows = group.filter(item => !query ||
+            item.tags.some(tag => tag.toLowerCase().includes(query)));
+        const heading = document.createElement('h2');
+        heading.textContent = section.getAttribute('aria-label');
+        const count = document.createElement('small');
+        count.textContent = query ? rows.length + " of " + group.length : rows.length;
+        heading.append(count);
+        if (primary) {
+            const score = document.createElement('small');
+            const total = plateScore(group);
+            const average = group.length ? total / group.length : 0;
+            score.textContent = `· Score ${total} · ${average.toFixed(2)} per cookie`;
+            score.title = '1 point per unique flavor and 2 per unique geometry';
+            heading.append(score);
+        }
+        section.replaceChildren(heading);
+        if (!rows.length) {
+            const hint = document.createElement('p');
+            hint.className = 'empty';
+            hint.textContent = query ? 'No matching items' : primary ? 'Drop items here' : 'Drop items here to return them';
+            section.append(hint);
+        }
+        for (const item of rows) {
+            const row = document.querySelector('template').content.firstElementChild.cloneNode(true);
+            row.querySelector('strong').textContent = item.title;
+            row.querySelector('.note').textContent = item.note ?? '';
+            for (const [index, tag] of item.tags.entries()) {
+                const label = document.createElement('span');
+                label.textContent = tag;
+                const geometry = index === item.tags.length - 1;
+                const colors = (geometry ? geometries : flavors).get(tag);
+                label.title = geometry ? 'Geometry' : 'Flavor';
+                label.style.setProperty('--tag-color', colors.background);
+                label.style.setProperty('--ink', colors.ink);
+                row.querySelector('.tags').append(label);
+            }
+            const button = row.querySelector('button');
+            button.id = 'move-' + items.indexOf(item);
+            button.textContent = primary ? 'Return to collection' : 'Move to primary';
+            button.setAttribute('aria-label', button.textContent + ' — ' + item.title);
+            button.onclick = () => move(item, !primary);
+            row.ondragstart = event => {
+                dragged = item;
+                event.dataTransfer.effectAllowed = 'move';
+                event.dataTransfer.setData('text/plain', item.title);
+            };
+            row.ondragend = clearDrag;
+            section.append(row);
+        }
+    }
+}
+
+search.addEventListener('input', render);
+render();
