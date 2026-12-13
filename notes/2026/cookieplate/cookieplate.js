@@ -48,9 +48,11 @@ function tagColors(values, palette, darkInk) {
     }));
 }
 
-// The final tag is geometry. All preceding tags are flavors.
-const flavors = tagColors(items.flatMap(item => item.tags.slice(0, -1)), greens, '#10291b');
-const geometries = tagColors(items.flatMap(item => item.tags.slice(-1)), reds, '#361010');
+// Shape and color share the geometry palette.
+const flavorTags = item => item.tags.slice(0, -2);
+const geometryTags = item => item.tags.slice(-2);
+const flavors = tagColors(items.flatMap(flavorTags), greens, '#10291b');
+const geometries = tagColors(items.flatMap(geometryTags), reds, '#361010');
 for (const tag of new Set([...flavors.keys(), ...geometries.keys()])) {
     suggestions.append(new Option(tag, tag));
 }
@@ -144,9 +146,9 @@ function plateDifficulty(plate) {
 }
 
 function plateScore(plate) {
-    const uniqueFlavors = new Set(plate.flatMap(item => item.tags.slice(0, -1)));
-    const uniqueGeometries = new Set(plate.flatMap(item => item.tags.slice(-1)));
-    const base = uniqueFlavors.size + 2 * uniqueGeometries.size;
+    const uniqueFlavors = new Set(plate.flatMap(flavorTags));
+    const uniqueGeometries = new Set(plate.flatMap(geometryTags));
+    const base = uniqueFlavors.size + uniqueGeometries.size;
     return base;
 }
 
@@ -175,7 +177,7 @@ function render() {
             const average = group.length ? total / group.length : 0;
             count.textContent += group.length === 1 ? " cookie" : " cookies";
             score.textContent = `· Uniqueness ${total} (${average.toFixed(2)} per cookie)`;
-            score.title = '1 point per unique flavor and 2 per unique geometry';
+            score.title = '1 point per unique flavor, shape, or color';
             const difficulty = document.createElement('small');
             difficulty.textContent = `· Difficulty ${plateDifficulty(group)}`;
             difficulty.title = 'Sum of preparation points for every cookie on the plate';
@@ -195,9 +197,9 @@ function render() {
             for (const [index, tag] of item.tags.entries()) {
                 const label = document.createElement('span');
                 label.textContent = tag;
-                const geometry = index === item.tags.length - 1;
+                const geometry = index >= item.tags.length - 2;
                 const colors = (geometry ? geometries : flavors).get(tag);
-                label.title = geometry ? 'Geometry' : 'Flavor';
+                label.title = index === item.tags.length - 1 ? 'Color' : geometry ? 'Shape' : 'Flavor';
                 label.style.setProperty('--tag-color', colors.background);
                 label.style.setProperty('--ink', colors.ink);
                 row.querySelector('.tags').append(label);

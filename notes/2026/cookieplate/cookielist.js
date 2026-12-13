@@ -1,23 +1,23 @@
-// Each entry ends with geometry and a note. Use '' for a blank note.
+// Each entry ends with shape, color, and a note. Use '' for a blank note.
 const cookieplateItems = {
-    'Chocolate-dipped Mint Cookies': ['chocolate', 'mint','circle', 'freeze as dough, needs finish'],
-    'Chocolate Peppermint Bark Cookies': ['chocolate', 'mint','circle', 'freeze as balls'],
-    'Chili Cheese Shortbread': ['savory','circle', 'slice from frozen logs'],
-    'Ginger-Almond Florentines': ['chewy', 'chocolate','circle', 'must be made fresh'],
-    "St. Clement's Sugar Cookies": ['citrus','sugar','cutout', 'freeze as dough'],
-    'Iced-spiced Hermits': ['gingerbread','sticks', 'freeze as complete cookies'],
-    'Tiramisu Snowballs': ['teacake', 'coffe', 'sphere', 'must be made fresh'],
-    'Carrot Halwa': ['chewy', 'circle','freeze as balls'],
-    'Chocolate Tahini Cookies': ['chocolate', 'nutty', 'circle', 'slice from frozen logs'],
-    'Matcha Sugar Cookies': ['matcha', 'sugar', 'cutout', 'freeze as dough'],
-    'Peanut Brown Butter Cookies': ['nutty', 'chewy', 'circle', 'freeze as balls'],
-    'Mortadella Shortbread Cookies': ['nutty','fruity','circle','slice from frozen logs'],
-    'Pecan Hazelnut': ['nutty', 'circle', 'freeze as complete cookies'],
-    'Coconut Peanut Mochi Balls': ['nutty', 'coconut', 'sphere', 'must be made fresh'],
-    'Pomegranate Gingerbread Cookies': ['gingerbread','cutout','freeze as dough'],
-    "Grandpa Petersen's Fudge": ['chocolate','square','must be made fresh'],
-    'Chocolate Halva': ['nutty','chocolate','square','must be made fresh'],
-    'Mint Chocolate Tiffin': ['chocolate', 'mint', 'triangles', 'freeze as dough']
+    'Chocolate-dipped Mint Cookies': ['chocolate', 'mint','circle', 'green', 'freeze as dough, needs finish'],
+    'Chocolate Peppermint Bark Cookies': ['chocolate', 'mint','circle', 'dark brown', 'freeze as balls'],
+    'Chili Cheese Shortbread': ['savory','circle', 'golden', 'slice from frozen logs'],
+    'Ginger-Almond Florentines': ['chewy', 'chocolate','circle', 'golden', 'must be made fresh'],
+    "St. Clement's Sugar Cookies": ['citrus','sugar','cutout', 'multi', 'freeze as dough'],
+    'Iced-spiced Hermits': ['gingerbread','sticks', 'brown', 'freeze as complete cookies'],
+    'Tiramisu Snowballs': ['teacake', 'coffee', 'sphere', 'white', 'must be made fresh'],
+    'Carrot Halwa': ['chewy', 'circle', 'golden', 'freeze as balls'],
+    'Chocolate Tahini Cookies': ['chocolate', 'nutty', 'circle', 'dark brown', 'slice from frozen logs'],
+    'Matcha Sugar Cookies': ['matcha', 'sugar', 'cutout', 'green', 'freeze as dough'],
+    'Peanut Brown Butter Cookies': ['nutty', 'chewy', 'circle', 'golden', 'freeze as balls'],
+    'Mortadella Shortbread Cookies': ['nutty','fruity','circle', 'pink', 'slice from frozen logs'],
+    'Pecan Hazelnut': ['nutty', 'circle', 'golden', 'freeze as complete cookies'],
+    'Coconut Peanut Mochi Balls': ['nutty', 'coconut', 'sphere', 'white', 'must be made fresh'],
+    'Pomegranate Gingerbread Cookies': ['gingerbread','cutout', 'brown', 'freeze as dough'],
+    "Grandpa Petersen's Fudge": ['chocolate','square', 'dark brown', 'must be made fresh'],
+    'Chocolate Halva': ['nutty','chocolate','square', 'golden', 'must be made fresh'],
+    'Mint Chocolate Tiffin': ['chocolate', 'mint', 'triangles', 'white', 'freeze as dough']
 };
 
 // Placeholder difficulty points per cookie, keyed by the final note.
