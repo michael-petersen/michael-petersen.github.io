@@ -68,19 +68,39 @@ function saveAndRender() {
 }
 
 const presets = document.querySelector('#presets');
+function replacePlate(titles) {
+    for (const [index, item] of items.entries()) {
+        item.primary = index < catalogSize && titles.includes(item.title);
+    }
+    search.value = '';
+    saveAndRender();
+}
+
 for (const [name, titles] of Object.entries(cookieplatePresets)) {
     const button = document.createElement('button');
     button.textContent = name;
     button.title = titles.join(', ');
-    button.onclick = () => {
-        for (const [index, item] of items.entries()) {
-            item.primary = index < catalogSize && titles.includes(item.title);
-        }
-        search.value = '';
-        saveAndRender();
-    };
+    button.onclick = () => replacePlate(titles);
     presets.append(button);
 }
+
+const randomButton = document.createElement('button');
+randomButton.textContent = 'random 8';
+randomButton.onclick = () => {
+    const pool = Object.keys(cookieplateItems);
+    const selected = [];
+    while (selected.length < 8 && pool.length) {
+        const index = Math.floor(Math.random() * pool.length);
+        selected.push(pool.splice(index, 1)[0]);
+    }
+    replacePlate(selected);
+};
+presets.append(randomButton);
+
+const resetButton = document.createElement('button');
+resetButton.textContent = 'reset';
+resetButton.onclick = () => replacePlate([]);
+presets.append(resetButton);
 
 function move(item, primary) {
     if (!!item.primary === primary) return;
@@ -111,6 +131,13 @@ for (const section of sections) {
     };
 }
 
+function plateDifficulty(plate) {
+    return plate.reduce((sum, item) => {
+        const points = difficultyByNote[item.note];
+        return sum + (Number.isInteger(points) ? points : 0);
+    }, 0);
+}
+
 function plateScore(plate) {
     const uniqueFlavors = new Set(plate.flatMap(item => item.tags.slice(0, -1)));
     const uniqueGeometries = new Set(plate.flatMap(item => item.tags.slice(-1)));
@@ -134,9 +161,12 @@ function render() {
             const score = document.createElement('small');
             const total = plateScore(group);
             const average = group.length ? total / group.length : 0;
-            score.textContent = `· Score ${total} · ${average.toFixed(2)} per cookie`;
+            score.textContent = `cookies · Uniqueness ${total} · ${average.toFixed(2)} per cookie`;
             score.title = '1 point per unique flavor and 2 per unique geometry';
-            heading.append(score);
+            const difficulty = document.createElement('small');
+            difficulty.textContent = `· Difficulty ${plateDifficulty(group)}`;
+            difficulty.title = 'Sum of preparation points for every cookie on the plate';
+            heading.append(score, difficulty);
         }
         section.replaceChildren(heading);
         if (!rows.length) {
@@ -161,7 +191,7 @@ function render() {
             }
             const button = row.querySelector('button');
             button.id = 'move-' + items.indexOf(item);
-            button.textContent = primary ? 'Return to collection' : 'Move to primary';
+            button.textContent = primary ? 'Return to collection' : 'Move to plate';
             button.setAttribute('aria-label', button.textContent + ' — ' + item.title);
             button.onclick = () => move(item, !primary);
             row.ondragstart = event => {

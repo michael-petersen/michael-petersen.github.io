@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cookieplate</title>
+<title>Cookie Plate</title>
 <link rel="stylesheet" href="cookieplate.css">
 </head>
 <body>
-<h1>Cookie Plate</h1>
-<p>Drag cookies onto the plate or use the move buttons. Drag them back to return them to the collection.</p>
+<h1>Cookie Plate Construction</h1>
+<p>Every Christmas I try to assemble a cookie plate that has a range of flavors and geometries to the cookies. This year I put together a tool to both help me plan, but also keep track of the cookies that I have made in previous years.</p>
+<p>Drag cookies onto the plate or use the move buttons. Drag them back to return them to the collection. To see the plate for a given year, click the button, or build a random plate.</p>
 <div id="presets" role="group" aria-label="Cookie presets">See the plate for</div>
 <label>Search by flavor or geometry
     <input type="search" placeholder="Type a tag to filter both sections" list="tag-list">
@@ -16,7 +17,7 @@
 <datalist id="tag-list"></datalist>
 <p role="status"></p>
 <section id="primary" aria-label="Current Cookie Plate"></section>
-<section id="collection" aria-label="Collection"></section>
+<section id="collection" aria-label="Recipe Collection"></section>
 <template>
     <article draggable="true">
         <strong></strong>
