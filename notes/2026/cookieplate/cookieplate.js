@@ -173,7 +173,8 @@ function render() {
             const score = document.createElement('small');
             const total = plateScore(group);
             const average = group.length ? total / group.length : 0;
-            score.textContent = `cookies · Uniqueness ${total} (${average.toFixed(2)} per cookie)`;
+            count.textContent += group.length === 1 ? " cookie" : " cookies";
+            score.textContent = `· Uniqueness ${total} (${average.toFixed(2)} per cookie)`;
             score.title = '1 point per unique flavor and 2 per unique geometry';
             const difficulty = document.createElement('small');
             difficulty.textContent = `· Difficulty ${plateDifficulty(group)}`;

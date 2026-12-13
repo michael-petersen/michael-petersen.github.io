@@ -4,19 +4,20 @@ const cookieplateItems = {
     'Chocolate Peppermint Bark Cookies': ['chocolate', 'mint','circle', 'freeze as balls'],
     'Chili Cheese Shortbread': ['savory','circle', 'slice from frozen logs'],
     'Ginger-Almond Florentines': ['chewy', 'chocolate','circle', 'must be made fresh'],
-    'Lemon Sugar Rollout Cookies': ['citrus','sugar','cutout', 'freeze as dough'],
+    "St. Clement's Sugar Cookies": ['citrus','sugar','cutout', 'freeze as dough'],
     'Iced-spiced Hermits': ['gingerbread','sticks', 'freeze as complete cookies'],
     'Tiramisu Snowballs': ['teacake', 'coffe', 'sphere', 'must be made fresh'],
     'Carrot Halwa': ['chewy', 'circle','freeze as balls'],
     'Chocolate Tahini Cookies': ['chocolate', 'nutty', 'circle', 'slice from frozen logs'],
-    'Matcha Sugar Rollout Cookies': ['matcha', 'sugar', 'cutout', 'freeze as dough'],
+    'Matcha Sugar Cookies': ['matcha', 'sugar', 'cutout', 'freeze as dough'],
     'Peanut Brown Butter Cookies': ['nutty', 'chewy', 'circle', 'freeze as balls'],
-    'Mortadella Cookies': ['nutty','fruity','circle','slice from frozen logs'],
+    'Mortadella Shortbread Cookies': ['nutty','fruity','circle','slice from frozen logs'],
     'Pecan Hazelnut': ['nutty', 'circle', 'freeze as complete cookies'],
-    'Coconut Peanut Mochi Balls': ['nutty', 'chewy', 'sphere', 'must be made fresh'],
-    'Pomegranate Gingerbread Cookies': ['gingerbread','cutout','freeze as dough']
-
-
+    'Coconut Peanut Mochi Balls': ['nutty', 'coconut', 'sphere', 'must be made fresh'],
+    'Pomegranate Gingerbread Cookies': ['gingerbread','cutout','freeze as dough'],
+    "Grandpa Petersen's Fudge": ['chocolate','square','must be made fresh'],
+    'Chocolate Halva': ['nutty','chocolate','square','must be made fresh'],
+    'Mint Chocolate Tiffin': ['chocolate', 'mint', 'triangles', 'freeze as dough']
 };
 
 // Placeholder difficulty points per cookie, keyed by the final note.
@@ -34,27 +35,28 @@ const difficultyByNote = {
 const cookieplatePresets = {
     '2026': [
         'Coconut Peanut Mochi Balls',
-        'Matcha Sugar Rollout Cookies',
+        'Matcha Sugar Cookies',
         'Pomegranate Gingerbread Cookies',
-        'Mortadella Cookies',
-        'Lemon Sugar Rollout Cookies',
+        'Mortadella Shortbread Cookies',
+        "St. Clement's Sugar Cookies",
         'Chocolate Peppermint Bark Cookies'
     ],
     '2025': [
         'Chocolate Peppermint Bark Cookies',
         'Chili Cheese Shortbread',
         'Ginger-Almond Florentines',
-        'Matcha Sugar Rollout Cookies',
+        'Matcha Sugar Cookies',
         'Iced-spiced Hermits',
         'Peanut Brown Butter Cookies',
-        'Mortadella Cookies',
-        'Pecan Hazelnut'
+        'Mortadella Shortbread Cookies',
+        'Pecan Hazelnut',
+        'Chocolate Halva'
     ],
     '2024': [
         'Chocolate-dipped Mint Cookies',
         'Chili Cheese Shortbread',
         'Ginger-Almond Florentines',
-        'Lemon Sugar Rollout Cookies',
+        "St. Clement's Sugar Cookies",
         'Iced-spiced Hermits',
         'Tiramisu Snowballs',
         'Carrot Halwa',
