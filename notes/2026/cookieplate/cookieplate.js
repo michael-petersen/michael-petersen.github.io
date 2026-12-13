@@ -68,19 +68,24 @@ function saveAndRender() {
 }
 
 const presets = document.querySelector('#presets');
-function replacePlate(titles) {
+const presetButtons = new Map();
+function replacePlate(titles, save = true) {
     for (const [index, item] of items.entries()) {
         item.primary = index < catalogSize && titles.includes(item.title);
     }
     search.value = '';
-    saveAndRender();
+    if (save) saveAndRender();
+    else render();
 }
 
-for (const [name, titles] of Object.entries(cookieplatePresets)) {
+const presetYears = Object.keys(cookieplatePresets).sort((a, b) => Number(b) - Number(a));
+for (const name of presetYears) {
+    const titles = cookieplatePresets[name];
     const button = document.createElement('button');
     button.textContent = name;
     button.title = titles.join(', ');
     button.onclick = () => replacePlate(titles);
+    presetButtons.set(button, titles);
     presets.append(button);
 }
 
@@ -146,6 +151,13 @@ function plateScore(plate) {
 }
 
 function render() {
+    const selected = items.filter(item => item.primary);
+    for (const [button, titles] of presetButtons) {
+        const active = selected.length === titles.length &&
+            selected.every(item => titles.includes(item.title));
+        button.setAttribute('aria-pressed', String(active));
+    }
+
     const query = search.value.trim().toLowerCase();
     for (const section of sections) {
         const primary = section.id === 'primary';
@@ -161,7 +173,7 @@ function render() {
             const score = document.createElement('small');
             const total = plateScore(group);
             const average = group.length ? total / group.length : 0;
-            score.textContent = `cookies · Uniqueness ${total} · ${average.toFixed(2)} per cookie`;
+            score.textContent = `cookies · Uniqueness ${total} (${average.toFixed(2)} per cookie)`;
             score.title = '1 point per unique flavor and 2 per unique geometry';
             const difficulty = document.createElement('small');
             difficulty.textContent = `· Difficulty ${plateDifficulty(group)}`;
@@ -206,4 +218,4 @@ function render() {
 }
 
 search.addEventListener('input', render);
-render();
+replacePlate(cookieplatePresets['2026'], false);

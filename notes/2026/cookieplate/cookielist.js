@@ -32,16 +32,13 @@ const difficultyByNote = {
 
 // Each preset replaces the current plate with the named cookies.
 const cookieplatePresets = {
-    '2024': [
-        'Chocolate-dipped Mint Cookies',
-        'Chili Cheese Shortbread',
-        'Ginger-Almond Florentines',
+    '2026': [
+        'Coconut Peanut Mochi Balls',
+        'Matcha Sugar Rollout Cookies',
+        'Pomegranate Gingerbread Cookies',
+        'Mortadella Cookies',
         'Lemon Sugar Rollout Cookies',
-        'Iced-spiced Hermits',
-        'Tiramisu Snowballs',
-        'Carrot Halwa',
-        'Chocolate Tahini Cookies'
-
+        'Chocolate Peppermint Bark Cookies'
     ],
     '2025': [
         'Chocolate Peppermint Bark Cookies',
@@ -53,12 +50,15 @@ const cookieplatePresets = {
         'Mortadella Cookies',
         'Pecan Hazelnut'
     ],
-    '2026': [
-        'Coconut Peanut Mochi Balls',
-        'Matcha Sugar Rollout Cookies',
-        'Pomegranate Gingerbread Cookies',
-        'Mortadella Cookies',
+    '2024': [
+        'Chocolate-dipped Mint Cookies',
+        'Chili Cheese Shortbread',
+        'Ginger-Almond Florentines',
         'Lemon Sugar Rollout Cookies',
-        'Chocolate Peppermint Bark Cookies'
+        'Iced-spiced Hermits',
+        'Tiramisu Snowballs',
+        'Carrot Halwa',
+        'Chocolate Tahini Cookies'
+
     ]
 };
