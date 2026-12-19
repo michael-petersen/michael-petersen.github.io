@@ -69,7 +69,7 @@ const r = d3.scaleSqrt()
     .attr("x", innerWidth / 2)
     .attr("y", innerHeight + 45)
     .attr("text-anchor", "middle")
-    .text("sugar");
+    .text("sugar (gravity)");
 
   plot.append("text")
     .attr("class", "axis-label")
@@ -77,7 +77,7 @@ const r = d3.scaleSqrt()
     .attr("x", -innerHeight / 2)
     .attr("y", -45)
     .attr("text-anchor", "middle")
-    .text("acid");
+    .text("titratable acid (g NaOH/g sample");
 
   // Tooltip
   const tooltip = d3.select(container)

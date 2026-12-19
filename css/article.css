@@ -1,0 +1,11 @@
+  html, body { height: auto; overflow: visible; }
+  .page { height: auto; min-height: 100dvh; gap: 3rem; }
+  .top { max-width: 40rem; }
+  #bg { opacity: 0.18; pointer-events: none; }
+  h2 { margin: 1.5rem 0 0.25rem; font-size: 1.4rem; font-weight: 500; }
+  main a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  main a:hover { color: var(--text); }
+  .logo-link { overflow-wrap: anywhere; }
+
+  .notes { margin-top: 1.5rem; list-style: none; }
+  .notes li + li { margin-top: 0.5rem; }

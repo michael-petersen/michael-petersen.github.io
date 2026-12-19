@@ -1,90 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Computing Expenditures</title>
-  <link rel="stylesheet" href="../../css/main.css">
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Laptop, repair and peripheral costs since 2010.">
+<meta name="author" content="Michael Petersen">
+<title>Computing Expenditures | Michael Petersen</title>
+<link rel="icon" href="../../papers/shadowbar/iconimg.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/simple.css">
 
-<body class="home color-1">
-  <div id="headerstatic">
-    <div class="container">
-      <div class="row">
-      	<h2 id="logostatic">
-          <a href="../../index.html">
-      	    <span>Michael S. Petersen</span>
-      	    <span class="highlightstatic">University of Edinburgh</span>
-      	  </a>
-        </h2>
-      </div>
+<link rel="stylesheet" href="../../css/article.css">
+<style>
+  .tagline { color: var(--accent); }
+  p + p { margin-top: 1rem; }
+  .math, table, .totals { font: 0.85rem/1.6 'DM Mono', monospace; }
+  .math, .totals { margin: 1rem 0; padding: 0.8rem; background: var(--navy-mid); }
+  .math { border-left: 2px solid var(--text-dim); }
+  .totals { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+  .totals strong { display: block; font: 500 1.65rem 'EB Garamond', Georgia, serif; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { padding: 0.4rem 0; text-align: right; border-bottom: 1px solid #ffffff24; }
+  th { font-weight: 400; color: var(--accent); }
+  th:first-child { text-align: left; }
+  td span { display: block; }
+  tbody td:nth-child(2) { background: linear-gradient(to right, #91bdff35 var(--share), transparent var(--share)) left bottom / 100% 4px no-repeat; }
+  @media (max-width: 420px) {
+    table { font-size: 0.73rem; }
+    .page { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<img id="bg" src="../../css/backgroundimg.png" alt="">
+
+<div class="page" id="home">
+  <main class="top">
+    <a class="logo-link" href="../list.html">← Back to notes</a>
+    <h1 id="research">How much computing budget do I need?</h1>
+    <div class="totals">
+      <div>Recorded spending<strong>$5,365.90 + £3,445.99</strong></div>
+      <div>Average per year<strong>$315.64 + £202.71</strong></div>
     </div>
-  </div>
-  <div class="section" id="research">
-    <div class="container">
-      <div class="content">
-        <div class="row">
-	        <div class="title">
-            <h4><a href="../list.html">(back to notes list)</a></h4>
-          </div>
-          <div class="title">
-            <h2>How much computing budget do I need?</h2>
-            <p>(This post is backdated to when I switched to my current setup, but it features more recent updates: most recently 18 October 2026.)</p>
-            <br>
-        	  <p>I fully admit that I'm a bit weird about spending grant money and new computers. I've personally purchased all of the laptops that I use for science research (although I'm a huge proponent of shared resources, and computing clusters), and I use the computers as workhorses for absolutely everything I want to do with a computer. I waited too long to upgrade my first graduate school laptop, which I write more about below. It is also possible I waited to long to upgrade my first postdoc laptop.</p>
-            <br>
-            <p>To that end, I try to both (a) keep compulsive track of how much I'm spending, and (b) try to understand as much as possible why I am investing in something. I'm also counting all my computer peripherals.</p>
-          </div>
-          <div class="title">
-            <h3>Real World I (2026-)</h3>
-            <br>
-            <p>I'm currently on a MacBook Pro (M5, 2025). I bought this machine in-store in Edinburgh, for £2199. This was almost the machine basic, just with 24GB RAM instead of the default 16GB.</p>
-          </div>
-          <div class="title">
-            <h3>Postdoc II (2022-2026)</h3>
-            <br>
-            <p>I'm currently on a MacBook Air (M1, 2020). I ordered this machine on May 19th, 2022, from Apple.com, for $1,509. I also attempted to future-proof this machine, buy purchasing the Apple M1 chip with 8‑core CPU, 8‑core GPU, and 16‑core Neural Engine, 16GB unified memory, and 1TB SSD. This machine has been fine, except for my own personal mistakes with water damage. In the end, the damage has corroded enough of the parts that the machine will need to be replaced rather than repaired.</p>
-          </div>
-          <div class="title">
-            <h3>Grad School II/Postdoc I (2015-2022)</h3>
-            <br>
-            <p>From May 2015 to May 2022, I was on a MacBook Pro (Retina, 13-inch, Early 2015). I ordered this machine on April 27th, 2015. I purchased this machine from Apple.com, for $1,878. Crucially, I chose to try and 'future-proof' this machine by upgrading to the 3.1GHz Dual-core Intel Core i7, Turbo Boost up to 3.4GHz, with 16GB 1866MHz LPDDR3 SDRAM, and 256GB PCIe-based Flash Storage. In the end, the 256GB storage turns out to be the bottleneck that I've had to wrestle with.</p>
-          </div>
-          <div class="title">
-            <h3>Grad School I (2010-2015)</h3>
-            <br>
-            <p>From June 2010 to May 2015, I was on a MacBook Pro (13-inch, Early 2010). I purchased this machine off the shelf for $1,049, in person, in MA. As this machine was part of a generation where computers could be more easily modified, I upgraded this computer myself in two stages, to prolong its life. In retrospect, I should have gotten a more powerful processor to start. It is still currently working as a backup! However, the OS has reached the absolute maximum that will ever be supported (10.13), so the days are relatively numbered. <i>As of 2022, homebrew will no longer support 10.13.6, so failures are starting to pop up in compiler-related projects.</i></p>
-          </div>
+    <p class="tagline">Across 17 calendar years (2010–2026), including the partial first and last years. I’ve counted the phone and all priced peripherals, keeping dollars and pounds separate.</p>
+    <table aria-label="Computing expenditure by year">
+      <thead><tr><th scope="col">Year</th><th scope="col">Spent</th><th scope="col">Running total</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">2010</th>
+          <td style="--share: 39.9%"><span>$1,049.00</span></td>
+          <td><span>$1,049.00</span></td>
+        </tr>
+        <tr>
+          <th scope="row">2015</th>
+          <td style="--share: 100.0%"><span>$2,627.00</span></td>
+          <td><span>$3,676.00</span></td>
+        </tr>
+        <tr>
+          <th scope="row">2016</th>
+          <td style="--share: 1.4%"><span>$37.99</span></td>
+          <td><span>$3,713.99</span></td>
+        </tr>
+        <tr>
+          <th scope="row">2021</th>
+          <td style="--share: 18.1%"><span>£426.00</span></td>
+          <td><span>$3,713.99</span><span>£426.00</span></td>
+        </tr>
+        <tr>
+          <th scope="row">2022</th>
+          <td style="--share: 57.4%"><span>$1,509.00</span></td>
+          <td><span>$5,222.99</span><span>£426.00</span></td>
+        </tr>
+        <tr>
+          <th scope="row">2023</th>
+          <td style="--share: 24.6%"><span>£577.00</span></td>
+          <td><span>$5,222.99</span><span>£1,003.00</span></td>
+        </tr>
+        <tr>
+          <th scope="row">2024</th>
+          <td style="--share: 1.1%"><span>£25.00</span></td>
+          <td><span>$5,222.99</span><span>£1,028.00</span></td>
+        </tr>
+        <tr>
+          <th scope="row">2026</th>
+          <td style="--share: 100.0%"><span>£2,348.00</span></td>
+          <td><span>$5,222.99</span><span>£3,376.00</span></td>
+        </tr>
+        <tr>
+          <th scope="row">Undated</th>
+          <td style="--share: 5.4%"><span>$142.91</span><span>£69.99</span></td>
+          <td><span>$5,365.90</span><span>£3,445.99</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="tagline">Years with no recorded costs are omitted. Bars compare annual spending within each currency. Undated purchases count towards the total and average.</p>
+
+    <h2>The computers</h2>
+    <p class="tagline">(This post is backdated to when I switched to my current setup, but it features more recent updates: most recently 18 October 2026.)</p>
+    <p class="tagline">I fully admit that I'm a bit weird about spending grant money and new computers. I've personally purchased all of the laptops that I use for science research (although I'm a huge proponent of shared resources, and computing clusters), and I use the computers as workhorses for absolutely everything I want to do with a computer. I waited too long to upgrade my first graduate school laptop, which I write more about below. It is also possible I waited too long to upgrade my first postdoc laptop.</p>
+    <p class="tagline">To that end, I try to both (a) keep compulsive track of how much I'm spending, and (b) try to understand as much as possible why I am investing in something. I'm also counting all my computer peripherals.</p>
+
+    <h2>Real World I (2026-)</h2>
+    <p class="tagline">I'm currently on a MacBook Pro (M5, 2025). I bought this machine in-store in Edinburgh, for £2199. This was almost the machine basic, just with 24GB RAM instead of the default 16GB.</p>
+
+    <h2>Postdoc II (2022-2026)</h2>
+    <p class="tagline">I was on a MacBook Air (M1, 2020). I ordered this machine on May 19th, 2022, from Apple.com, for $1,509. I also attempted to future-proof this machine, by purchasing the Apple M1 chip with 8‑core CPU, 8‑core GPU, and 16‑core Neural Engine, 16GB unified memory, and 1TB SSD. This machine has been fine, except for my own personal mistakes with water damage. In the end, the damage has corroded enough of the parts that the machine will need to be replaced rather than repaired.</p>
+    <p class="tagline">I repaired the 2020 MBA at SimplyFixIt in Bruntsfield. (Nov 21, 2023) Owing to some known liquid damage, I had an inspection for £129, which also covered sonic cleaning of the parts to prevent corrosion. This resulted in additional costs for a screen replacement for £349, and audio board replacement for £99.</p>
+    <div class="math">November 2023 · £129 + £349 + £99 = £577</div>
+    <p class="tagline">I had the 2020 MBA inspected at SimplyFixIt in Bruntsfield for £149 (31 March 2026).  This inspection revealed that the machine had liquid damage, with the cost to replace parts comparable to replacing the entire machine. The computer will need to be replaced.</p>
+
+    <h2>Grad School II/Postdoc I (2015-2022)</h2>
+    <p class="tagline">From May 2015 to May 2022, I was on a MacBook Pro (Retina, 13-inch, Early 2015). I ordered this machine on April 27th, 2015. I purchased this machine from Apple.com, for $1,878. Crucially, I chose to try and 'future-proof' this machine by upgrading to the 3.1GHz Dual-core Intel Core i7, Turbo Boost up to 3.4GHz, with 16GB 1866MHz LPDDR3 SDRAM, and 256GB PCIe-based Flash Storage. In the end, the 256GB storage turns out to be the bottleneck that I've had to wrestle with.</p>
+    <p class="tagline">I repaired the 2015 MBP at SimplyFixIt in Bruntsfield. (May 14, 2021) First was an inspection, for £99. The touch pad and keyboard were working intermittently.</p>
+    <p class="tagline">I then spent an additional £327 on May 18, 2021 to replace the cable connecting the power adapter, the cable connecting the keyboard and mouse setup, and the battery.</p>
+    <div class="math">May 2021 · £99 + £327 = £426</div>
+    <p class="tagline">In January 2022, I upgraded the 2015 MBP to macOS Catalina, 10.15.7.</p>
+
+    <h2>Grad School I (2010-2015)</h2>
+    <p class="tagline">From June 2010 to May 2015, I was on a MacBook Pro (13-inch, Early 2010). I purchased this machine off the shelf for $1,049, in person, in MA. As this machine was part of a generation where computers could be more easily modified, I upgraded this computer myself in two stages, to prolong its life. In retrospect, I should have gotten a more powerful processor to start. It is still currently working as a backup! However, the OS has reached the absolute maximum that will ever be supported (10.13), so the days are relatively numbered. <i>As of 2022, homebrew will no longer support 10.13.6, so failures are starting to pop up in compiler-related projects.</i></p>
+    <p class="tagline">I bought Corsair Apple 8 GB Dual Channel Kit DDR3 1066 (PC3 8500) 204-Pin DDR3 Laptop SO-DIMM Memory for $37.99 in August 2016. I also had to buy Torx screwdrivers at the same time.</p>
+    <p class="tagline">Purchased a Samsung SSD 850 EVO 250GB to upgrade the spinning drive. This was easily the biggest difference in the machine's lifespan.</p>
+
+    <h2>Peripherals</h2>
+    <p class="tagline">I've always been fortunate enough to have access to external monitors through offices. These are a cost that I would need if I decided to work elsewhere!</p>
+    <p class="tagline">In France, I bought several peripherals to make my life easier. An external keyboard, external mouse, headset, microphone (not strictly needed) and laptop stand.</p>
+    <p class="tagline">I also bought a $9.99 MagSafe to MagSafe 2 converter.</p>
+    <p class="tagline">To cover the computer, I bought a hard side rubberised case for $24.99 (still going as of Jan 2022). I also bought a keyboard cover for $7.95, which is very broken in Jan 2022, but also tells a super interesting story of exactly how I type.</p>
+    <p class="tagline">Gigabit to USB-C ethernet adapter, $29.99. USB-C to HDMI/USB/USB-C, $69.99. Another USB-C to HDMI/USB/USB-C, £69.99.</p>
+    <div class="math">Undated · $9.99 + $24.99 + $7.95 + $29.99 + $69.99 = $142.91<br>Plus £69.99</div>
+
+    <h2>Phone and iPad</h2>
+    <p class="tagline">I'd also be lying if I said I didn't use my phone for work from time to time. I will also count it as part of the cost!</p>
+    <p class="tagline">First smartphone was an iPhone 5, 16 GB, purchased 25 August 2013. I got my iPhone 6s in late October 2015, retailing for $749 as the 64GB model.</p>
+    <p class="tagline">On 5 December 2024 I had the charge port professionally cleaned at SimplyFixIt in Bruntsfield for £25. This was after a few months of the phone not charging properly. Is it possible to check the cycles on an iPhone? It was also discussed how replacing the battery in the phone will not be worth it owing to the age and cost.</p>
+    <p class="tagline">I also have an iPad Pro (11 inch), first generation, from 2018. This was purchased in Minnesota, with 256GB. This is not actually a terrible machine for working on in a pinch?</p>
+  </main>
+
+  <footer class="bottom">
+    <nav>
+      <a href="../../index.html">Home</a>
+      <a href="../../aboutme/aboutme.html">About Me</a>
+      <a href="../../roe/roe.html">Teaching</a>
+    </nav>
+    <div class="logos">
+      <a class="logo-link" href="mailto:michael.petersen@roe.ac.uk">michael.petersen@roe.ac.uk</a>
+    </div>
+  </footer>
+</div>
+<!--
+https://drinkosma.com
+https://en.wikipedia.org/wiki/Cavitation
+
+These are the burrs in the Niche Zero:
+https://www.mazzer.com/en/product/burrs-191c/
+
+Let's say coffee beans cost £12/250g. For a 18g dose, this works out to 86p per espresso shot. Compared to the cost of electricity to pull the shot, the beans are the dominant cost.
+
+The espresso machine itself was £1100. Conservatively, I've been pulling two shots a day for 1.5 years, so that's 1.5*365*2=1095 shots. This works out to £1 per shot. The grinder was £500, and I've been using it for 1.5 years, so that's 1.5*365*2=1095 shots. This works out to 50p per shot. If I assume the machine lasts 10 years, that's 10*365*2=7300 shots, or 15p per shot. If I assume the grinder lasts 10 years, that's 10*365*2=7300 shots, or 7p per shot. The beans will be the dominant cost per shot after using the same machine for two years.
+
+I'm not sure how to calculate the carbon footprint of the beans themselves, but I could look into it. I could also look into the carbon footprint of the milk I use. I could also look into the carbon footprint of the water I use. I could also look into the carbon footprint of the sugar I use. I could also look into the carbon footprint of the cup I use. I could also look into the carbon footprint of the grinder I use. I could also look into the carbon footprint of the espresso machine I use. I could also look into the carbon footprint of the kettle I use. I could also look into the carbon footprint of the water filter I use. I could also look into the carbon footprint of the beans I use. I could also look into the carbon footprint of the milk I use. I could also look into the carbon footprint of the sugar I use. I could also look into the carbon footprint of the cup I use. I could also look into the carbon footprint of the grinder I use. I could also look into the carbon footprint of the espresso machine I use. I could also look into the carbon footprint of the kettle I use. I could also look into the carbon footprint of the water filter I use. I could also look into the carbon footprint of the beans I use. I could also look into the carbon footprint of the milk I use. I could also look into the carbon footprint of the sugar I use. I could also look into the carbon footprint of the cup I use. I could also look into the carbon footprint of the grinder I use. I could also look into the carbon footprint of the espresso machine I use. I could also look into the carbon footprint of the kettle I use. I could also look into the carbon footprint of the water filter I use. I could also look into the carbon footprint of the beans I use. I could also look into the carbon footprint of the milk I use. I could also look into the carbon footprint of the sugar I use. I could also look into the carbon footprint of the cup I use. I could also look into the carbon footprint of the grinder I use. I could also look into the carbon footprint of the espresso machine I use. I could also look into the carbon footprint of the kettle I use. I could also look into the carbon footprint of the water filter I use. I could also look into the carbon footprint of the beans I use. I could also look into the carbon footprint of the milk I use. I could also look into the carbon footprint of the sugar I use. I could also look into the carbon footprint of the cup I use. [This paragraph was added by GitHub copilot, which is kind of hilarious.]
+
+-->
+
 <!--
 Goal: add some sort of status report for each laptop at the present day.
 
-Another USB-C to HDMI/USB/USB-C, £69.99
-
-Gigabit to USB-C ethernet adapter, $29.99
-USB-C to HDMI/USB/USB-C, $69.99
-
-I had the 2020 MBA imspected at SimplyFixIt in Bruntsfield for £149 (31 March 2026). 
-This inspection revealed that the machine had liquid damage, with the cost to replaced parts comparable to replacing the entire machine. The computer will need to be replaced.
-
-I repaired the 2020 MBA at SimplyFixIt in Bruntsfield. (Nov 21, 2023)
-Owing to some known liquid damage, I had an inspection for £129, which also covered sonic cleaning of the parts to prevent corrosion.
-This resulted in additional findings, of a screen replacement for £349, and audio board replacement for £99.
-
 2020 MBA environmental report: https://www.apple.com/environment/pdf/products/notebooks/13-inch_MacBookAir_PER_Nov2020.pdf
-
-
-In January 2022, I upgraded to MBP 2015 to macOS Catalina, 10.15.7
-
-I've always been fortunate enough to have access to external monitors through offices. These are a cost that I would need if I decided to work elsewhere!
-
-In France, I bought several peripherials to make my life easier.
-External Keyboard
-External mouse
-Headset
-Microphone (not strictly needed)
-Laptop stand
-
-
-I repaired the 2015 MBP at SimplyFixIt in Bruntsfield. (May 14, 2021)
 
 First was an inspection, for £99. FAULT SYMPTOMS / PROBLEM : Touch pad and keyboard not working
 intermittently
@@ -92,8 +174,6 @@ JOB REQUESTED BY CUSTOMER:
 Please investigate and update
 customer
 BOOK-IN INSPECTION: Screen coating peeling away and palmrest edge has damage
-
-I then spent an additional £327 on May 18, 2021 to replace the cable connecting the power adapter, the cable connecting the keyboard and mouse setup, and the battery.
 
 Original order. I maxed out many of the options to try and make the computer live as long as possible.
 13-inch MacBook Pro with Retina display
@@ -112,13 +192,7 @@ With the following configuration:
 •	Apple Thunderbolt to Gigabit Ethernet Adapter
 
 (environmental report at https://www.apple.com/environment/pdf/products/notebooks/13inchMacBookPro_wRetinaDisplay_PER_march2015.pdf)
-
-I also bought at $9.99 MagSafe to MagSafe 2 converter.
-
-To cover the computer, I bought a hard side rubberised case for $24.99 (still going as of Jan 2022)
-I also bought a keyboard cover for $7.95, which is very broken in Jan 2022, but also tells a super interesting story of exactly how I type.
 -->
-
 <!--
 Also external hard drives:
 4 TB western digital <- new time machine
@@ -127,53 +201,20 @@ Also external hard drives:
 1TB external (brand?) <- old time machine
 32GB sticks (real thesis workhorses!)
 -->
-
 <!--
-I'd also be lying if I said I didn't use my phone for work from time to time. I will also count it as part of the cost!
-
-I got my iPhone 6s in late October 2015, retailing for $749 as the 64GB model.
 https://www.apple.com/environment/pdf/products/iphone/iPhone6s_PER_sept2015.pdf
 
-On 5 December 2024 I had the charge port professionally cleaned at SimplyFixIt in Bruntsfield for £25. This was after a few months of the phone not charging properly. Is it possible to check the cycles on an iPhone? It was also discussed how replacing the battery in the phone will not be worth it owing to the age and cost.
-
 https://www.theverge.com/2021/6/8/22523351/ios-15-iphone-6s-plus-se-compatibility
-
-First smartphone was an iPhone 5, 16 GB, purchased 25 August 2013.
-
 -->
-
 <!--
-
-Old notes:
-I bought Corsair Apple 8 GB Dual Channel Kit DDR3 1066 (PC3 8500) 204-Pin DDR3 Laptop SO-DIMM Memory for $37.99 in August 2016. I also had to buy Torx scredrivers at the same time.
-
-I paid $1049 for the original Macbook pro laptop.
-
 This computer is maxed out at macOS High Sierra 10.13.6
 
 2.4 GHz Intel Core 2 Duo (1 processor, 2 cores). 3 MB L2 cache.
 Started with 4 GB memory, later upgraded.
 
-Purchased a Samsung SSD 850 EVO 250GB to upgrade the spinning drive. This was easily the biggest difference in the machine's lifespan.
-
 Purchased a new battery (when?). Jan 2022: 3510 mAh charge, 189 cycles. 90 mA, 9662 mV.
 
 One new wall charger purchased.
-
-
 -->
-
-<!--
-I also have an iPad Pro (11 inch), first generation, from 2018. This was purchased in Minnesota, with 256GB. This is not actually a terrible machine for working on in a pinch?
-
--->
-	     </div>
-     </div>
-   </div>
- </div>
-
- <div id="footer"> michael.petersen@roe.ac.uk </div>
-
-
 </body>
 </html>

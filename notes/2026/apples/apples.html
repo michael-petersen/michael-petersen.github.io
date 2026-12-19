@@ -1,50 +1,44 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Apples</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Comparing sugar, acidity and yield across apple varieties.">
+<meta name="author" content="Michael Petersen">
+<title>The fundamental plane of apples | Michael Petersen</title>
+<link rel="icon" href="../../../papers/shadowbar/iconimg.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/simple.css">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="style.css">
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-
-  <link rel="stylesheet" href="../../../css/main.css">
-
-  <!-- The icon marking the tab -->
-  <link rel="shortcut icon" href="../../../papers/shadowbar/iconimg.png" type="image/png">
-
+<link rel="stylesheet" href="../../../css/article.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://d3js.org/d3.v7.min.js"></script>
+<script defer src="scatter.js"></script>
 </head>
+<body>
+<img id="bg" src="../../../css/backgroundimg.png" alt="">
 
-<body class="home color-1">
-  <div id="headerstatic">
-    <div class="container">
-      <div class="row">
-      	<h2 id="logostatic">
-          <a href="../../../index.html">
-      	    <span>Michael S. Petersen</span>
-      	  </a>
-        </h2>
-      </div>
+<div class="page" id="home">
+  <main class="top">
+    <a class="logo-link" href="../../list.html">← Back to notes</a>
+    <h1>The fundamental plane of apples</h1>
+    <time datetime="2026-09-19">19 September 2026</time>
+    <p class="tagline">For a given apple, measure the sugar content (gravity), the amount of NaOH needed to neutralise the acid, and the yield (size of the point, ranging from 25-45%). These are all apples I measured myself during fall 2026, using a technique I developed for consistent sampling.</p>
+    <figure id="scatter-plot" aria-label="Apple sugar versus acidity, with point size showing yield"></figure>
+    <p class="tagline">I suspect, but don't know, that there are zones in this plane corresponding to eating, cider, and cooking apples. We are missing notes on the approximate tannin levels, but many can be backed out. I am interested if there are bands in this plane of constant 'perception', i.e. acid balancing sugar and tannin.</p>
+  </main>
+
+  <footer class="bottom">
+    <nav>
+      <a href="../../../index.html">Home</a>
+      <a href="../../../aboutme/aboutme.html">About Me</a>
+      <a href="../../../roe/roe.html">Teaching</a>
+    </nav>
+    <div class="logos">
+      <a class="logo-link" href="mailto:michael.petersen@roe.ac.uk">michael.petersen@roe.ac.uk</a>
     </div>
-  </div>
-  <div class="section">
-    <div class="container">
-      <div class="content">
-        <div class="row">
-	        <div class="title">
-            <h4><a href="../../list.html">(back to notes list)</a></h4>
-          </div>
-          <div class="title">
-            <h2>The fundamental plane of apples</h2>
-            <p>For a given apple, measure the sugar content (gravity), the amound of NaOH needed to neutralise the acid, and the yield (size of the point, ranging from 25-45%).</p>
-            <p>I suspect, but don't know, that there are zones in this plane corresponding to eating, cider, and cooking apples. We are missing notes on the approximate tannin levels, but many can be backed out. I am interested if there are bands in this plane of constant 'perception', i.e. acid balancing sugar and tannin.</p>
-            <div id="scatter-plot"></div>
-          </div>
-        </div>  
-    </div> 
-  </div>
-  <script src="scatter.js"></script>
+  </footer>
+</div>
 </body>
 </html>

@@ -1,72 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Coffee Carbon Footprint</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Measuring the energy and electricity cost of making espresso and pour-over coffee.">
+<meta name="author" content="Michael Petersen">
+<title>Coffee Carbon Footprint | Michael Petersen</title>
+<link rel="icon" href="../../papers/shadowbar/iconimg.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/simple.css">
 
-  <link rel="stylesheet" href="../../css/main.css">
-
-  <!-- The icon marking the tab -->
-  <link rel="shortcut icon" href="../../papers/shadowbar/iconimg.png" type="image/png">
-
+<link rel="stylesheet" href="../../css/article.css">
+<style>
+  h3 { margin: 1.5rem 0 0.25rem; font-size: 1.25rem; font-weight: 500; }
+  .tagline { color: var(--accent); }
+  p + p { margin-top: 1rem; }
+  figure { margin: 2rem 0; }
+  figcaption { font-size: 1.35rem; }
+  .rate, .math, .reading { font: 0.85rem/1.7 'DM Mono', monospace; }
+  .rate { color: var(--text-dim); }
+  .reading { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+  .reading span { text-align: right; color: var(--accent); }
+  .track { background: var(--navy-mid); margin-top: 0.35rem; }
+  .track div { height: 0.55rem; background: var(--accent); }
+  .math { margin: 1rem 0; padding: 0.75rem 1rem; background: var(--navy-mid); border-left: 2px solid var(--text-dim); }
+</style>
 </head>
+<body>
+<img id="bg" src="../../css/backgroundimg.png" alt="">
 
-<body class="home color-1">
-  <div id="headerstatic">
-    <div class="container">
-      <div class="row">
-      	<h2 id="logostatic">
-          <a href="../../index.html">
-      	    <span>Michael S. Petersen</span>
-      	    <span class="highlightstatic">University of Edinburgh</span>
-      	  </a>
-        </h2>
+<div class="page" id="home">
+  <main class="top">
+    <a class="logo-link" href="../list.html">← Back to notes</a>
+    <h1>Coffee Carbon Footprint</h1>
+    <p class="tagline">At the risk of being a stereotype of an academic, I like coffee.</p>
+    <p class="tagline">I recently purchased an espresso machine for my flat as an absurd luxury: a Rubino Luxe Heat Exchanger. I'm sure I'll write about the machine and coffee elsewhere. I also simultaneously was reading the book <i>How bad are bananas?</i> by Mike Berners-Lee, in which he recommends getting a plug adapter that will check the wattage draw of an appliance. This got me thinking: how much carbon am I spending to have a coffee (ignoring the obvious cost of getting the beans to me for now)? Is there some ideal method I should be using?</p>
+
+    <h2>How much does a shot cost?</h2>
+    <p class="tagline">Let's say coffee beans cost £12 for 250g. For an 18g dose, this works out to 86.4p per espresso shot (this number is very ballpark, this is the cheap end at this point). The espresso machine itself was £1100 and the grinder was £500. Conservatively, let's say I've been pulling two shots a day since 1 October 2022. After 1.5 years, that's about 1,095 shots.</p>
+    <figure>
+      <figcaption>Cost per espresso shot</figcaption>
+      <div class="rate">Two shots a day · one cold start per shot · August 2024 electricity rate</div>
+      <div class="reading">After 1.5 years (the time of writing) · 1,095 shots<span>£2.37</span></div>
+      <div class="track" aria-hidden="true"><div style="width: 100.0%"></div></div>
+      <div class="rate">86.4p beans + 4.1p electricity + 100.5p machine + 45.7p grinder</div>
+      <div id="current-cost" hidden>
+        <div class="reading"><div id="elapsed"></div><span id="price"></span></div>
+        <div class="track" aria-hidden="true"><div id="cost-bar"></div></div>
+        <div class="rate" id="breakdown"></div>
       </div>
+    </figure>
+    <script>
+      function updateShotCost(today) {
+        // Compare calendar dates without daylight-saving offsets.
+        const date = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+        const days = (date - Date.UTC(2022, 9, 1)) / 86400000;
+        if (days <= 0) return;
+
+        const shots = days * 2;
+        const years = (days / 365.2425).toFixed(1);
+        const beans = 12 * 18 / 250;
+        const electricity = (420 * 1500 + 30 * 60 + 30 * 100) / 3600000 * 0.2352;
+        const cost = count => beans + electricity + (1100 + 500) / count;
+        const pence = pounds => (100 * pounds).toFixed(1) + 'p';
+
+        document.getElementById('elapsed').textContent =
+          `After ${years} years (updated today!) · ${shots.toLocaleString('en-GB')} shots`;
+        document.getElementById('price').textContent = '£' + cost(shots).toFixed(2);
+        document.getElementById('cost-bar').style.width =
+          Math.min(100, 100 * cost(shots) / cost(1095)) + '%';
+        document.getElementById('breakdown').textContent =
+          `${pence(beans)} beans + ${pence(electricity)} electricity + ` +
+          `${pence(1100 / shots)} machine + ${pence(500 / shots)} grinder`;
+        document.getElementById('current-cost').hidden = false;
+      }
+      updateShotCost(new Date());
+    </script>
+
+    <h2>Shown work</h2>
+    <figure>
+      <figcaption>Electricity for one shot or one litre</figcaption>
+      <div class="rate">At 23.52p/kWh · 16 August 2024 · excluding the grinder</div>
+      <div class="reading">Espresso · cold start + one shot<span>0.1755 kWh · 4.13p</span></div>
+      <div class="track" aria-hidden="true"><div style="width: 100.00%"></div></div>
+      <div class="reading">Original kettle · 1 L<span>0.0833 kWh · 1.96p</span></div>
+      <div class="track" aria-hidden="true"><div style="width: 47.48%"></div></div>
+      <div class="reading">New kettle · 1 L<span>0.1108 kWh · 2.61p</span></div>
+      <div class="track" aria-hidden="true"><div style="width: 63.15%"></div></div>
+    </figure>
+
+    <h3>The espresso machine</h3>
+    <p class="tagline">For a physics-y angle here, there is a 1500W heating element powering a 3L boiler. It takes 1000 calories to heat 1L of water by a degree, 1 watt-second is about 0.24 calories, and I'm probably going from roughly 25°C to 100°C (75°C). I've observed (using the Watt meter) that it takes about 7 minutes (420 seconds) to heat up the boiler.</p>
+    <div class="math">
+      420 s × 1500 W = 630,000 J<br>
+      630,000 J × 0.24 cal/J ≈ 151 kcal<br>
+      151 kcal ÷ (3 L × 1 kcal/L/°C) ≈ 50°C
     </div>
-  </div>
-  <div class="section">
-    <div class="container">
-      <div class="content">
-        <div class="row">
-	        <div class="title">
-            <h4><a href="../list.html">(back to notes list)</a></h4>
-          </div>
-          <div class="title">
-            <h2>Coffee Carbon Footprint</h2>
-        	    <p>At the risk of being a stereotype of an academic, I like coffee.</p>
-              <br>
-              <p>I recently purchased an espresso machine for my flat as an absurd luxury: a Rubino Luxe Heat Exchanger. I'm sure I'll write about the machine and coffee elsewhere. I also simultaneously was reading the book <i>How bad are bananas?</i> by Mike Berners-Lee, in which he recommends getting a plug adapter that will check the wattage draw of an appliance. This got me thinking: how much carbon am I spending to have a coffee (ignoring the obvious cost of getting the beans to me for now)? Is there some ideal method I should be using?</p>
-              <br>
-              <p>For a physics-y angle here, there is a 1500W heating element powering a 3L boiler. It takes 1000 calories to heat 1L of water by a degree, 1 calorie is 0.24 Watts per second, and I'm probably going from roughly 25C to 100C (75C). I've observed (using the Watt meter) that it takes about 7 minutes (420 seconds) to heat up the boiler. That suggests I'm adding 420*1500*0.24 = 151kcal to the water, enough to raise 3L by 50 degrees. I'm a little suspicious at this point, because that seems to good to be true. A mystery! My leading theory is that the machine isn't actually filling 3L of water, but maybe closer to 2L. I could test by fully draining the machine at some point and measuring the water.</p>
-              <br>
-              <p>Note that the pump in the espresso machine also draws about 60W when running (pulling the shot), which lasts 30 seconds, so there is some non-zero cost there. But really, to get a fair cost, I have to consider how many shots I'm pulling when turning on the machine, and how often the heater runs. To be measured. In theory, though, let's say I did just fire up the machine for one shot. I've used (420*1500 + 30*60)=630kWs=0.175kWh. At current electricity rates, 35p/kWh (2023), that means it costs 6.25p to pull a shot. [Update: 16 Aug 2024, energy is 23.52p/kWh, so turning on the machine to pull a single shot now costs 4.12p.]</p>
-              <br>
-              <p>I also checked my kettle. It's a pretty standard-looking one that came with the flat. When I fired up the Watt measurement, it drew a whopping 2500W (similar to the dryer, which I also tested for fun). It blew through 1L of water to boiling in 2 minutes (120 seconds). Running through similar math as above, 120*2500*0.24 = 72kcal, enough to raise 1L of water by 72 degrees. That seems about right for back of the envelope, so what gives in the espresso machine? 1L of water is about right to make a Chemex pour-over (my other go-to method), by the time one has warmed the Chemex, warmed the cups, and poured 500g of water through. Maybe I could get away with a little less.</p>
-              <br>
-              <p>Now with a new kettle (August 2024), I found it draws 3000W for when the heater is engaged, and took 133s to bring 1L of water to boiling. Following heating calculations, this is 133*3000*0.24 = 95.7kcal, which in theory can raise 1L of water by 95.7 degrees. This seems too large, in that I doubt the water from the tap starts at 5C. I may need to do more robust litre measurements for input. Incidentally, to heat 1L of water takes about 0.11kWh according to this calculation, so it costs something like 2.5p to heat the water.</p>
-              <br>
-              <p>I also checked the grinder (a Niche Zero). This was pretty fun, because (like the other machines) there is a negligible pull when simply powered up (of the order 0.1W), but when the motor is engaged, that jumps to 24W. But, when coffee is added and the motor engaged (i.e. the typical use case), the wattage jumps to 100W. This also takes about 30 seconds, or roughly the same energy as the pump action for the shot itself.</p>
-              <br>
-              <p>I get a bi-weekly coffee subscription from Machina, and I finally looked more carefully at the packaging. Royal Mail estimates that the average parcel carbon footprint is 218g CO2e.</p>
-        	</div>
-        </div>
-      </div>
+    <p class="tagline">That’s enough to raise 3L by 50 degrees. I'm a little suspicious at this point, because that seems too good to be true. A mystery! My leading theory is that the machine isn't actually filling 3L of water, but maybe closer to 2L. I could test by fully draining the machine at some point and measuring the water.</p>
+
+    <h3>One shot from cold</h3>
+    <p class="tagline">Note that the pump in the espresso machine also draws about 60W when running (pulling the shot), which lasts 30 seconds, so there is some non-zero cost there. But really, to get a fair cost, I have to consider how many shots I'm pulling when turning on the machine, and how often the heater runs. To be measured. In theory, though, let's say I did just fire up the machine for one shot.</p>
+    <div class="math">
+      Heater · 420 s × 1500 W = 630 kJ<br>
+      Pump · 30 s × 60 W = 1.8 kJ<br>
+      Total · 631.8 kJ ÷ 3600 kJ/kWh = 0.1755 kWh
     </div>
-  </div>
+    <p class="tagline">At 2023 electricity rates, 35p/kWh, that means it costs 6.14p to pull a shot. [Update: 16 Aug 2024, energy is 23.52p/kWh, so turning on the machine to pull a single shot now costs 4.13p.]</p>
 
-  <div id="footer"> michael.petersen@roe.ac.uk </div>
+    <h3>The kettle</h3>
+    <p class="tagline">I also checked my kettle. It's a pretty standard-looking one that came with the flat. When I fired up the Watt measurement, it drew a whopping 2500W (similar to the dryer, which I also tested for fun). It blew through 1L of water to boiling in 2 minutes (120 seconds).</p>
+    <div class="math">
+      120 s × 2500 W = 300 kJ ≈ 0.0833 kWh<br>
+      300,000 J × 0.24 cal/J ≈ 72 kcal
+    </div>
+    <p class="tagline">That’s enough to raise 1L of water by 72 degrees. That seems about right for back of the envelope, so what gives in the espresso machine? 1L of water is about right to make a Chemex pour-over (my other go-to method), by the time one has warmed the Chemex, warmed the cups, and poured 500g of water through. Maybe I could get away with a little less.</p>
 
+    <h3>The new kettle</h3>
+    <p class="tagline">Now with a new kettle (August 2024), I found it draws 3000W when the heater is engaged, and took 133s to bring 1L of water to boiling.</p>
+    <div class="math">
+      133 s × 3000 W = 399 kJ ≈ 0.1108 kWh<br>
+      399,000 J × 0.24 cal/J ≈ 95.8 kcal
+    </div>
+    <p class="tagline">In theory, this can raise 1L of water by 95.8 degrees. This seems too large, in that I doubt the water from the tap starts at 5°C. I may need to do more robust litre measurements for input. Incidentally, to heat 1L of water takes about 0.11kWh according to this calculation, so it costs something like 2.61p to heat the water.</p>
 
+    <h3>The grinder</h3>
+    <p class="tagline">I also checked the grinder (a Niche Zero). This was pretty fun, because (like the other machines) there is a negligible pull when simply powered up (of the order 0.1W), but when the motor is engaged, that jumps to 24W. But, when coffee is added and the motor engaged (i.e. the typical use case), the wattage jumps to 100W. This also takes about 30 seconds.</p>
+    <div class="math">30 s × 100 W = 3 kJ ≈ 0.00083 kWh</div>
+
+    <h3>Delivery</h3>
+    <p class="tagline">I get a bi-weekly coffee subscription from Machina, and I finally looked more carefully at the packaging. Royal Mail estimates that the average parcel carbon footprint is 218g CO₂e.</p>
+  </main>
+
+  <footer class="bottom">
+    <nav>
+      <a href="../../index.html">Home</a>
+      <a href="../../aboutme/aboutme.html">About Me</a>
+      <a href="../../roe/roe.html">Teaching</a>
+    </nav>
+    <div class="logos">
+      <a class="logo-link" href="mailto:michael.petersen@roe.ac.uk">michael.petersen@roe.ac.uk</a>
+    </div>
+  </footer>
+</div>
 <!--
+TODO:
+1. Write about the fellow aiden
+2. Do a slightly wider discussion on bean cost
+3. Look at energy mix again and write about that
+
 https://drinkosma.com
 https://en.wikipedia.org/wiki/Cavitation
 
 These are the burrs in the Niche Zero:
 https://www.mazzer.com/en/product/burrs-191c/
-
-Let's say coffee beans cost £12/250g. For a 18g dose, this works out to 86p per espresso shot. Compared to the cost of electricity to pull the shot, the beans are the dominant cost.
-
-The espresso machine itself was £1100. Conservatively, I've been pulling two shots a day for 1.5 years, so that's 1.5*365*2=1095 shots. This works out to £1 per shot. The grinder was £500, and I've been using it for 1.5 years, so that's 1.5*365*2=1095 shots. This works out to 50p per shot. If I assume the machine lasts 10 years, that's 10*365*2=7300 shots, or 15p per shot. If I assume the grinder lasts 10 years, that's 10*365*2=7300 shots, or 7p per shot. The beans will be the dominant cost per shot after using the same machine for two years.
 
 I'm not sure how to calculate the carbon footprint of the beans themselves, but I could look into it. I could also look into the carbon footprint of the milk I use. I could also look into the carbon footprint of the water I use. I could also look into the carbon footprint of the sugar I use. I could also look into the carbon footprint of the cup I use. I could also look into the carbon footprint of the grinder I use. I could also look into the carbon footprint of the espresso machine I use. I could also look into the carbon footprint of the kettle I use. I could also look into the carbon footprint of the water filter I use. I could also look into the carbon footprint of the beans I use. I could also look into the carbon footprint of the milk I use. I could also look into the carbon footprint of the sugar I use. I could also look into the carbon footprint of the cup I use. I could also look into the carbon footprint of the grinder I use. I could also look into the carbon footprint of the espresso machine I use. I could also look into the carbon footprint of the kettle I use. I could also look into the carbon footprint of the water filter I use. I could also look into the carbon footprint of the beans I use. I could also look into the carbon footprint of the milk I use. I could also look into the carbon footprint of the sugar I use. I could also look into the carbon footprint of the cup I use. I could also look into the carbon footprint of the grinder I use. I could also look into the carbon footprint of the espresso machine I use. I could also look into the carbon footprint of the kettle I use. I could also look into the carbon footprint of the water filter I use. I could also look into the carbon footprint of the beans I use. I could also look into the carbon footprint of the milk I use. I could also look into the carbon footprint of the sugar I use. I could also look into the carbon footprint of the cup I use. I could also look into the carbon footprint of the grinder I use. I could also look into the carbon footprint of the espresso machine I use. I could also look into the carbon footprint of the kettle I use. I could also look into the carbon footprint of the water filter I use. I could also look into the carbon footprint of the beans I use. I could also look into the carbon footprint of the milk I use. I could also look into the carbon footprint of the sugar I use. I could also look into the carbon footprint of the cup I use. [This paragraph was added by GitHub copilot, which is kind of hilarious.]
 
